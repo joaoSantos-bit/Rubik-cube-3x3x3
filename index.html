@@ -1,45 +1,43 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="X-UA-Compatible" content="ie=edge">
-	<title>Rubik's Cube</title>
-	<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
-	<link rel="stylesheet" type="text/css" href="css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="css/main.css">
 </head>
 <body>
-	<main>
-		<div class="wrapper-game">
-			<div class="wrapper-logo">
-				<h1 id="logo"><span class="logo-span-before">i</span>Cube<span class="logo-span-after">Max</span></h1>
-			</div>
-			<div id="canvas"></div>
-		</div>
-		<nav>
-			<ul>
-				<li id="shuffle-button" class="command-main-button game-button red">Shuffle</li>
-				<li id="solve-button" class="command-main-button game-button green">Solve</li>
-				<li id="reset-button" class="command-main-button game-button">Undo</li>
-				<li id="undo-button" class="command-main-button game-button red">Reset</li>
-				<li class="command-button game-button orange">R</li>
-				<li class="command-button game-button orange">R'</li>
-				<li class="command-button game-button orange">L</li>
-				<li class="command-button game-button orange">L'</li>
-				<li class="command-button game-button orange">B</li>
-				<li class="command-button game-button orange">B'</li>
-				<li class="command-button game-button orange">D</li>
-				<li class="command-button game-button orange">D'</li>
-				<li class="command-button game-button orange">F</li>
-				<li class="command-button game-button orange">F'</li>
-				<li class="command-button game-button orange">U</li>
-				<li class="command-button game-button orange">U'</li>
-			</ul>
-		</nav>
-	</main>
+  <header>
+    <h1 id="logo"><span class="logo-span-before">i</span>Cube<span class="logo-span-after">Max</span></h1>
+    <div class="dim-selector">
+      <button class="dim-btn" data-dim="2">2×2</button>
+      <button class="dim-btn active" data-dim="3">3×3</button>
+      <button class="dim-btn" data-dim="4">4×4</button>
+      <button class="dim-btn" data-dim="5">5×5</button>
+    </div>
+  </header>
 
-	<script src="js/lib/three.js"></script>
-	<script src="js/lib/trackBallControls.js"></script>
-	<script type="module" src="js/src/init.js"></script>
+  <main>
+    <div id="canvas"></div>
+    <nav>
+      <button id="shuffle-button" class="game-button red">Shuffle</button>
+      <button id="solve-button" class="game-button green">Solve</button>
+      <button id="undo-button" class="game-button">Undo</button>
+      <button id="reset-button" class="game-button red">Reset</button>
+      <button id="reset-camera-button" class="game-button">Reset Camera</button>
+      <p class="hint">
+        <strong>Drag a face</strong> to rotate a layer.<br>
+        <strong>Drag background</strong> to rotate the view.
+      </p>
+    </nav>
+  </main>
+
+  <!-- Three.js UMD build — sets window.THREE -->
+  <script src="js/lib/three.module.js"></script>
+  <!-- TrackballControls — extends THREE.TrackballControls -->
+  <script src="js/lib/trackBallControl.module.js"></script>
+
+  <script type="module" src="js/src/init.js"></script>
 </body>
 </html>
