@@ -1,5 +1,5 @@
 class SceneManager {
-  constructor(canvasSelector, backgroundColor = "#111") {
+  constructor(canvasSelector, backgroundColor = "#090b10") {
     this.scene = new THREE.Scene();
     this.canvas = document.querySelector(canvasSelector);
 

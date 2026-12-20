@@ -3,34 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rubik's Cube</title>
+  <meta name="theme-color" content="#090b10">
+  <title>iCubeMax</title>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="css/main.css">
 </head>
 <body>
   <header>
     <h1 id="logo"><span class="logo-span-before">i</span>Cube<span class="logo-span-after">Max</span></h1>
-    <div class="dim-selector">
-      <button class="dim-btn" data-dim="2">2×2</button>
-      <button class="dim-btn active" data-dim="3">3×3</button>
-      <button class="dim-btn" data-dim="4">4×4</button>
-      <button class="dim-btn" data-dim="5">5×5</button>
+    <div class="header-controls">
+      <nav class="control-panel" aria-label="Cube controls">
+        <button id="shuffle-button" class="game-button red" aria-label="Shuffle cube" aria-describedby="shuffle-tooltip">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20l17-17M21 16v5h-5M15 15l6 6M4 4l6 6"/></svg>
+          <span id="shuffle-tooltip" class="button-tooltip" role="tooltip">Shuffle cube</span>
+        </button>
+        <button id="solve-button" class="game-button green" aria-label="Solve cube" aria-describedby="solve-tooltip">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span id="solve-tooltip" class="button-tooltip" role="tooltip">Solve cube</span>
+        </button>
+        <button id="undo-button" class="game-button" aria-label="Undo last move" aria-describedby="undo-tooltip">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h9a6 6 0 0 1 6 6"/></svg>
+          <span id="undo-tooltip" class="button-tooltip" role="tooltip">Undo last move</span>
+        </button>
+        <button id="reset-button" class="game-button red" aria-label="Reset cube" aria-describedby="reset-tooltip">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+          <span id="reset-tooltip" class="button-tooltip" role="tooltip">Reset cube</span>
+        </button>
+        <button id="reset-camera-button" class="game-button" aria-label="Reset camera" aria-describedby="reset-camera-tooltip">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="reset-camera-tooltip" class="button-tooltip" role="tooltip">Reset camera</span>
+        </button>
+      </nav>
+      <div class="dim-selector" role="group" aria-label="Cube size">
+        <button class="dim-btn" data-dim="2" aria-pressed="false" aria-label="Use 2 by 2 cube">2×2</button>
+        <button class="dim-btn active" data-dim="3" aria-pressed="true" aria-label="Use 3 by 3 cube">3×3</button>
+        <button class="dim-btn" data-dim="4" aria-pressed="false" aria-label="Use 4 by 4 cube">4×4</button>
+        <button class="dim-btn" data-dim="5" aria-pressed="false" aria-label="Use 5 by 5 cube">5×5</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <div id="canvas"></div>
-    <nav>
-      <button id="shuffle-button" class="game-button red">Shuffle</button>
-      <button id="solve-button" class="game-button green">Solve</button>
-      <button id="undo-button" class="game-button">Undo</button>
-      <button id="reset-button" class="game-button red">Reset</button>
-      <button id="reset-camera-button" class="game-button">Reset Camera</button>
-      <p class="hint">
-        <strong>Drag a face</strong> to rotate a layer.<br>
-        <strong>Drag background</strong> to rotate the view.
-      </p>
-    </nav>
+    <div id="canvas" role="application" aria-label="Interactive 3D Rubik's Cube"></div>
   </main>
 
   <!-- Three.js UMD build — sets window.THREE -->

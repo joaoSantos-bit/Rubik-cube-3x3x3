@@ -29,10 +29,43 @@ function switchDimension(dim) {
 
   // Update toggle button styles
   document.querySelectorAll(".dim-btn").forEach((btn) => {
-    btn.classList.toggle("active", parseInt(btn.dataset.dim) === dim);
+    const isActive = parseInt(btn.dataset.dim) === dim;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
 }
 
 document.querySelectorAll(".dim-btn").forEach((btn) => {
   btn.addEventListener("click", () => switchDimension(parseInt(btn.dataset.dim)));
 });
+
+function setupButtonTooltips() {
+  document.querySelectorAll(".game-button").forEach((button) => {
+    const tooltipId = button.getAttribute("aria-describedby");
+    const tooltip = tooltipId ? document.getElementById(tooltipId) : null;
+    if (!tooltip) return;
+
+    const showTooltip = () => {
+      const buttonRect = button.getBoundingClientRect();
+      tooltip.classList.add("visible");
+
+      const tooltipRect = tooltip.getBoundingClientRect();
+      const left = buttonRect.left + (buttonRect.width - tooltipRect.width) / 2;
+      const top = buttonRect.bottom + 8;
+
+      tooltip.classList.remove("tooltip-on-left");
+
+      tooltip.style.left = `${Math.max(8, Math.min(left, window.innerWidth - tooltipRect.width - 8))}px`;
+      tooltip.style.top = `${Math.max(8, top)}px`;
+    };
+
+    const hideTooltip = () => tooltip.classList.remove("visible");
+
+    button.addEventListener("mouseenter", showTooltip);
+    button.addEventListener("mouseleave", hideTooltip);
+    button.addEventListener("focus", showTooltip);
+    button.addEventListener("blur", hideTooltip);
+  });
+}
+
+setupButtonTooltips();
