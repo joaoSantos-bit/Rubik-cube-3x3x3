@@ -6,10 +6,6 @@
 
 An interactive 3D Rubik's Cube experience for the browser, created to demonstrate linear algebra, spatial geometry, and space-transformation concepts.
 
-<div align="center">
-  <img src="cubomagico.gif" alt="Interactive iCubeMax demonstration" width="720">
-</div>
-
 ## Table of Contents
 
 - [Features](#features)
